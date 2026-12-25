@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-БГУТ: Живая закваска — Технология хлебобулочных и кондитерских изделий</title>
+
+    <!-- Предзагрузка всех фонов, аватара и рентген-снимков -->
+    <link rel="preload" href="fon0_start.jpg" as="image">
+    <link rel="preload" href="fon1_micr.jpg" as="image">
+    <link rel="preload" href="fon1_win.jpg" as="image">
+    <link rel="preload" href="fon2_mix.jpg" as="image">
+    <link rel="preload" href="fon3_ferment.jpg" as="image">
+    <link rel="preload" href="fon4_oven.jpg" as="image">
+    <link rel="preload" href="fon5_victory.jpg" as="image">
+    <link rel="preload" href="zakvaska_ai.png" as="image">
+    <link rel="preload" href="2xjpgx807669.jpg" as="image">
+    <link rel="preload" href="KOIkOniQ8auS2tXC.jpg" as="image">
+    <link rel="preload" href="qwm9_y4zAE.jpg" as="image">
+
+    <style>
+        :root {
+            --bg-dark: #140e0a;
+            --panel-bg: rgba(26, 17, 12, 0.94);
+            --amber: #f5b041;
+            --amber-bright: #ffd57e;
+            --crust: #c6762e;
+            --mint: #4ee3b8;
+            --cream: #fff3de;
+            --muted: #e2cbb0;
+            --danger: #ff4d5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--cream);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 28px 24px;
+        }
+
+        /* Фоны всегда светлые, без затемнения */
+        #game-container::before {
+            content: none;
+        }
+
+        /* Предупреждение о портретной ориентации на мобильных */
+        #orientation-warning {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 10, 7, 0.96);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .rotate-icon {
+            font-size: 4rem;
+            margin-bottom: 18px;
+            animation: rotatePhone 2s infinite ease-in-out;
+        }
+
+        @keyframes rotatePhone {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(90deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Верхняя панель: только прогресс партии */
+        #top-hud {
+            position: relative;
+            z-index: 30;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(24, 15, 10, 0.86);
+            border: 1.5px solid rgba(245, 176, 65, 0.55);
+            border-radius: 12px;
+            padding: 10px 22px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .progress-wrap {
+            flex: 1;
+            max-width: 560px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .progress-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .step-pill {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 243, 222, 0.16);
+            overflow: hidden;
+        }
+
+        .step-pill.done {
+            background: linear-gradient(90deg, var(--crust), var(--amber));
+        }
+
+        .step-pill.active {
+            background: linear-gradient(90deg, var(--amber), var(--mint));
+            box-shadow: 0 0 10px rgba(78, 227, 184, 0.55);
+        }
+
+        /* Стартовый экран (Экран 0) */
+        #start-panel {
+            position: relative;
+            z-index: 20;
+            margin: auto;
+            max-width: 680px;
+            width: 100%;
+            display: none;
+            background: var(--panel-bg);
+            border: 2px solid var(--amber);
+            border-radius: 18px;
+            padding: 32px 36px;
+            box-shadow: 0 0 40px rgba(245, 176, 65, 0.25);
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--mint);
+            background: rgba(78, 227, 184, 0.12);
+            border: 1px solid rgba(78, 227, 184, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        #start-panel h1 {
+            font-size: 2rem;
+            color: var(--amber-bright);
+            margin-bottom: 14px;
+        }
+
+        #start-panel p {
+            font-size: 1.04rem;
+            line-height: 1.58;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        /* Диалоговое окно */
+        .dialogue-box {
+            background: rgba(20, 13, 9, 0.88);
+            border: 2px solid var(--amber);
+            border-radius: 14px;
+            padding: 22px 30px;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto 6px auto;
+            box-shadow: 0 0 28px rgba(245, 176, 65, 0.25);
+            position: relative;
+            z-index: 15;
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+        }
+
+        .dialogue-tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--mint);
+            background: rgba(78, 227, 184, 0.12);
+            border: 1px solid rgba(78, 227, 184, 0.4);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .dialogue-text {
+            font-size: 1.1rem;
+            line-height: 1.58;
+            margin-bottom: 16px;
+            color: var(--cream);
+            min-height: 62px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--crust), var(--amber));
+            color: #19100a;
+            border: none;
+            padding: 11px 24px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: rgba(245, 176, 65, 0.16);
+            border: 1px solid var(--amber);
+            color: var(--cream);
+        }
+
+        /* Экран ошибки */
+        #error-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 77, 94, 0.25);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none;
+            animation: pulseError 0.45s infinite alternate;
+        }
+
+        @keyframes pulseError {
+            from { background: rgba(255, 77, 94, 0.12); }
+            to { background: rgba(255, 77, 94, 0.38); }
+        }
+
+        .error-icon {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 24px var(--danger));
+        }
+
+        .error-caption {
+            margin-top: 10px;
+            background: rgba(32, 8, 12, 0.95);
+            border: 1.5px solid var(--danger);
+            color: #ffd6da;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            max-width: 560px;
+            text-align: center;
+        }
+
+        /* Панели мини-игр */
+        .game-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--panel-bg);
+            border: 2px solid var(--amber);
+            border-radius: 16px;
+            padding: 24px 28px;
+            z-index: 50;
+            display: none;
+            box-shadow: 0 0 42px rgba(0, 0, 0, 0.65);
+            width: min(760px, 92vw);
+            max-height: 84vh;
+            overflow-y: auto;
+            backdrop-filter: blur(8px);
+        }
+
+        .panel-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .panel-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            margin-bottom: 6px;
+        }
+
+        .panel-header h3 {
+            color: var(--amber-bright);
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-align: left;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .choice-card {
+            background: rgba(42, 28, 19, 0.9);
+            border: 1.5px solid rgba(245, 176, 65, 0.45);
+            border-radius: 12px;
+            padding: 14px;
+            color: var(--cream);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .choice-card:hover {
+            border-color: var(--amber-bright);
+            transform: translateY(-2px);
+        }
+
+        .choice-card.selected {
+            border-color: var(--mint);
+            background: rgba(78, 227, 184, 0.14);
+            box-shadow: 0 0 14px rgba(78, 227, 184, 0.3);
+        }
+
+        .choice-card strong {
+            display: block;
+            color: var(--amber-bright);
+            margin-bottom: 4px;
+            font-size: 0.98rem;
+        }
+
+        .choice-card span {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .status-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(245, 176, 65, 0.12);
+            border: 1px solid rgba(245, 176, 65, 0.35);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 12px 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .ph-good {
+            color: var(--mint);
+            font-weight: 800;
+        }
+
+        /* Закваска-AI с пульсацией */
+        .ai-pulse-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(34, 22, 15, 0.95);
+            border: 2px solid var(--mint);
+            border-radius: 999px;
+            padding: 5px 14px 5px 5px;
+            color: var(--cream);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            animation: aiPulse 2.1s infinite ease-in-out;
+        }
+
+        .ai-pulse-btn img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        @keyframes aiPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(78, 227, 184, 0.55);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 18px 6px rgba(78, 227, 184, 0.25);
+                transform: scale(1.03);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(78, 227, 184, 0.55);
+                transform: scale(1);
+            }
+        }
+
+        .ai-hint-popup {
+            display: none;
+            width: 100%;
+            background: rgba(18, 30, 26, 0.95);
+            border: 1.5px solid var(--mint);
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-size: 0.9rem;
+            line-height: 1.48;
+            color: var(--cream);
+            text-align: center;
+            margin-top: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .ai-hint-popup.open {
+            display: block;
+        }
+
+        /* Этап 2: гидратация и глютеновое окно */
+        .hydration-box {
+            background: rgba(16, 11, 8, 0.72);
+            border: 1px solid rgba(245, 176, 65, 0.35);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .hydration-box.in-target {
+            background: rgba(245, 176, 65, 0.16);
+            border-color: var(--amber-bright);
+            box-shadow: 0 0 24px rgba(255, 213, 126, 0.45), inset 0 0 14px rgba(245, 176, 65, 0.2);
+        }
+
+        .hydration-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        #gluten-anim {
+            display: none;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(78, 227, 184, 0.12);
+            border: 1px solid var(--mint);
+            color: var(--mint);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Этап 3: рентген-окно с картинками (без текста и рамки) */
+        .xray-display-box {
+            width: 100%;
+            height: 240px;
+            border-radius: 14px;
+            border: 2px solid rgba(245, 176, 65, 0.55);
+            background: #140e0a url('2xjpgx807669.jpg') no-repeat center/cover;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            transition: background-image 0.3s ease;
+        }
+
+        /* Этап 4: интерактивный надрез */
+        .score-stage {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            border-radius: 14px;
+            background: rgba(18, 12, 8, 0.72);
+            border: 1.5px dashed rgba(245, 176, 65, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        #score-canvas {
+            width: 420px;
+            max-width: 92%;
+            height: 170px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .panel-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Финальная табличка связи игры со специальностью */
+        #victory-panel {
+            width: 750px;
+            padding: 30px;
+            text-align: left;
+        }
+
+        .victory-status {
+            display: inline-block;
+            background: rgba(78, 227, 184, 0.16);
+            border: 1px solid var(--mint);
+            color: var(--mint);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        #victory-panel h2 {
+            color: var(--amber-bright);
+            font-size: 1.65rem;
+            margin-bottom: 12px;
+        }
+
+        #victory-panel h3 {
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        .competence-list {
+            list-style: none;
+            margin: 0 0 18px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .competence-list li {
+            background: rgba(245, 176, 65, 0.1);
+            border-left: 4px solid var(--amber);
+            padding: 11px 14px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+            line-height: 1.48;
+        }
+
+        .competence-list li strong {
+            color: var(--amber-bright);
+        }
+
+        /* Адаптация ТОЛЬКО для телефонов в горизонтальном режиме */
+        @media (max-height: 500px) {
+            body {
+                overflow-y: auto;
+                height: auto;
+                min-height: 100vh;
+            }
+            #game-container {
+                height: 86vh;
+                min-height: 410px;
+                padding: 6px 12px;
+            }
+            #top-hud {
+                padding: 5px 10px;
+                font-size: 0.72rem;
+            }
+            .dialogue-box {
+                padding: 8px 14px;
+            }
+            .dialogue-text {
+                font-size: 0.82rem;
+                min-height: 30px;
+                margin-bottom: 6px;
+            }
+            .game-panel {
+                padding: 12px 16px;
+                max-height: 82vh;
+            }
+            .choice-card {
+                padding: 8px 10px;
+            }
+            .score-stage {
+                height: 145px;
+            }
+            .xray-display-box {
+                height: 140px;
+            }
+            #victory-panel {
+                padding: 12px 15px;
+                width: 94vw;
+                max-height: 85vh;
+            }
+            #victory-panel h2 {
+                font-size: 1rem;
+                margin-bottom: 6px;
+            }
+            .competence-list li {
+                padding: 6px 10px;
+                font-size: 0.72rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="orientation-warning">
+        <div class="rotate-icon">📱🔄</div>
+        <h2 style="color: var(--amber-bright); margin-bottom: 10px;">Пожалуйста, поверните устройство</h2>
+        <p style="color: var(--muted); max-width: 400px;">Для прохождения квеста расположите экран телефона горизонтально.</p>
+    </div>
+
+    <div id="game-container" style="background-image: url('fon0_start.jpg');">
+
+        <div id="error-overlay">
+            <div class="error-icon">⚠️</div>
+            <div class="error-caption" id="error-text">Сбой технологического режима!</div>
+        </div>
+
+        <!-- Верхняя панель: только шкала прогресса -->
+        <div id="top-hud">
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span>Готовность партии</span>
+                    <span id="progress-text">Этап 0 из 4</span>
+                </div>
+                <div class="progress-steps">
+                    <div class="step-pill" id="pill-1"></div>
+                    <div class="step-pill" id="pill-2"></div>
+                    <div class="step-pill" id="pill-3"></div>
+                    <div class="step-pill" id="pill-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран 0: Предисловие (появляется после задержки 1 сек на первом фоне) -->
+        <div id="start-panel">
+            <div class="kicker">БГУТ • Технология хлебобулочных и кондитерских изделий</div>
+            <h1>ЖИВАЯ ЗАКВАСКА</h1>
+            <p>
+                СРОЧНЫЙ ВЫЗОВ В ПЕКАРНЮ! Ночной сбой климат-контроля ферментатора усыпил живую закваску. Без неё мы не испечём легендарный ремесленный тартин с хрустящей коркой и кружевным мякишем.
+            </p>
+            <div>
+                <button type="button" class="btn" onclick="startShift()">ЗАПУСТИТЬ СМЕНУ</button>
+            </div>
+        </div>
+
+        <!-- Мини-игра 1: Реанимация микрофлоры (на том же фоне fon1_micr.jpg) -->
+        <div id="stage1-panel" class="game-panel">
+            <div class="panel-header">
+                <div class="panel-header-row">
+                    <h3>Реанимация микрофлоры</h3>
+                    <button type="button" class="ai-pulse-btn" onclick="toggleStage1Hint()">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <span>Закваска-AI</span>
+                    </button>
+                </div>
+                <p>Выберите муку для подкормки и температуру воды, чтобы вывести закваску на pH 4.2.</p>
+            </div>
+            <div class="choice-grid" id="flour-choices">
+                <button type="button" class="choice-card" data-val="white" onclick="selectFlour('white')">
+                    <strong>Пшеничная высшего сорта</strong>
+                    <span>Минимум минералов для пробуждения</span>
+                </button>
+                <button type="button" class="choice-card" data-val="rye" onclick="selectFlour('rye')">
+                    <strong>Цельнозерновая ржаная</strong>
+                    <span>Максимум минералов и питания</span>
+                </button>
+                <button type="button" class="choice-card" data-val="corn" onclick="selectFlour('corn')">
+                    <strong>Кукурузная</strong>
+                    <span>Слабая среда для диких дрожжей</span>
+                </button>
+            </div>
+            <div class="choice-grid" id="temp-choices">
+                <button type="button" class="choice-card" data-val="5" onclick="selectTemp(5)">
+                    <strong>+5°C (Ледяная)</strong>
+                    <span>Слишком холодно для старта</span>
+                </button>
+                <button type="button" class="choice-card" data-val="30" onclick="selectTemp(30)">
+                    <strong>+30°C (Теплая)</strong>
+                    <span>Комфортная активация культур</span>
+                </button>
+                <button type="button" class="choice-card" data-val="85" onclick="selectTemp(85)">
+                    <strong>+85°C (Кипяток)</strong>
+                    <span>Опасно для живых клеток</span>
+                </button>
+            </div>
+            <div class="status-strip">
+                <span>Датчик кислотности: <strong id="ph-readout">pH 5.8 (спячка)</strong></span>
+                <button type="button" class="btn" onclick="checkStage1()">ПОДКОРМИТЬ ЗАКВАСКУ</button>
+            </div>
+            <div class="ai-hint-popup" id="ai-hint-popup">
+                Бактерии в спячке! Им нужна питательная среда с максимумом минералов и комфортная температура для пробуждения.
+            </div>
+        </div>
+
+        <!-- Мини-игра 2: Зерновой купаж и гидратация -->
+        <div id="stage2-panel" class="game-panel">
+            <div class="panel-header">
+                <div class="panel-header-row">
+                    <h3>Зерновой купаж и гидратация</h3>
+                    <button type="button" class="ai-pulse-btn" onclick="toggleStage2Hint()">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <span>Закваска-AI</span>
+                    </button>
+                </div>
+                <p>Выберите 2 компонента муки и выставьте гидратацию.</p>
+            </div>
+            <div class="ai-hint-popup" id="ai-hint-popup-2" style="margin-top:0;margin-bottom:12px;">
+                Секрет зернового купажа: прочный каркас и ореховый вкус. Для открытого кружевного мякиша берите воды щедро — почти под предел, когда тесто ещё держит форму, а не растекается лужей.
+            </div>
+            <div class="choice-grid">
+                <button type="button" class="choice-card" id="blend-oat" onclick="toggleBlend('oat')">
+                    <strong>Овсяная мука</strong>
+                    <span>Без клейковины, не держит газ</span>
+                </button>
+                <button type="button" class="choice-card" id="blend-spelt" onclick="toggleBlend('spelt')">
+                    <strong>Спельта</strong>
+                    <span>Древний сорт, ореховый аромат</span>
+                </button>
+                <button type="button" class="choice-card" id="blend-strong" onclick="toggleBlend('strong')">
+                    <strong>Сильная пшеничная</strong>
+                    <span>Белок 14%, прочный каркас пор</span>
+                </button>
+            </div>
+            <div class="hydration-box" id="hydration-box">
+                <div style="display:flex;justify-content:space-between;font-weight:700;">
+                    <span>Гидратация теста</span>
+                    <span id="hydration-value">53%</span>
+                </div>
+                <input type="range" id="hydration-slider" min="50" max="95" step="1" value="53" oninput="updateHydration(this.value)">
+                <div class="hydration-labels">
+                    <span>50%</span>
+                    <span>95%</span>
+                </div>
+            </div>
+            <div id="gluten-anim">Тест на глютеновое окно пройден: плёнка тонкая, эластичная и не рвётся!</div>
+            <div class="panel-actions">
+                <button type="button" class="btn" onclick="checkStage2()">ЗАМЕСИТЬ И ПРОВЕРИТЬ ОКНО</button>
+            </div>
+        </div>
+
+        <!-- Мини-игра 3: Секрет пышного мякиша -->
+        <div id="stage3-panel" class="game-panel">
+            <div class="panel-header">
+                <div class="panel-header-row">
+                    <h3>Секрет пышного мякиша</h3>
+                    <button type="button" class="ai-pulse-btn" onclick="toggleStage3Hint()">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <span>Закваска-AI</span>
+                    </button>
+                </div>
+                <p>Выберите режим созревания в расстойном шкафу и оцените структуру мякиша на рентген-экране.</p>
+            </div>
+            <div class="ai-hint-popup" id="ai-hint-popup-3" style="margin-top:0;margin-bottom:12px;">
+                Структура мякиша крупная, неравномерная, открытая «кружевная» пористость с тонкими светлыми перегородками и глубокими тёмными камерами, без ледяных разломов в центре.
+            </div>
+            <div class="xray-display-box" id="xray-screen"></div>
+            <div class="choice-grid" id="stage3-modes">
+                <button type="button" class="choice-card" id="mode-A" onclick="selectStage3Mode('A')">
+                    <strong>Режим А</strong>
+                    <span>Экспресс-подъем (+35°C, 1 час)</span>
+                </button>
+                <button type="button" class="choice-card" id="mode-B" onclick="selectStage3Mode('B')">
+                    <strong>Режим Б</strong>
+                    <span>Холодная ферментация (+4°C, 14 часов)</span>
+                </button>
+                <button type="button" class="choice-card" id="mode-C" onclick="selectStage3Mode('C')">
+                    <strong>Режим В</strong>
+                    <span>Глубокая заморозка (-18°C, 24 часа)</span>
+                </button>
+            </div>
+            <div class="panel-actions">
+                <button type="button" class="btn" id="stage3-submit-btn" onclick="confirmStage3Mode()" disabled>ВЫБРАТЬ РЕЖИМ</button>
+            </div>
+        </div>
+
+        <!-- Мини-игра 4: Надрез и пароувлажнение -->
+        <div id="stage4-panel" class="game-panel">
+            <div class="panel-header">
+                <div class="panel-header-row">
+                    <h3>Надрез и пароувлажнение</h3>
+                    <button type="button" class="ai-pulse-btn" onclick="toggleStage4Hint()">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <span>Закваска-AI</span>
+                    </button>
+                </div>
+                <p>Повтори линию надреза.</p>
+            </div>
+            <div class="ai-hint-popup" id="ai-hint-popup-4" style="margin-top:0;margin-bottom:12px;">
+                Проведи курсором или пальцем по пунктирной линии на заготовке, затем загрузи тартин с паром.
+            </div>
+            <div class="score-stage">
+                <canvas id="score-canvas" width="420" height="170"></canvas>
+                <div style="font-size:0.84rem;color:var(--muted);" id="score-status">Надрез: 0% (проведите по дуге, цель 80%)</div>
+            </div>
+            <div class="panel-actions">
+                <button type="button" class="btn btn-secondary" onclick="resetScoreCanvas()">Очистить надрез</button>
+                <button type="button" class="btn" id="bake-btn" onclick="submitStage4()" disabled>ЗАГРУЗИТЬ В ПЕЧЬ И ПОДАТЬ ПАР</button>
+            </div>
+        </div>
+
+        <!-- Финал: связь игры со специальностью -->
+        <div id="victory-panel" class="game-panel">
+            <div class="victory-status">Партия спасена</div>
+            <h2>Ремесленный тартин готов</h2>
+            <h3>Чему научило каждое задание квеста (специальность «Технология хлебобулочных и кондитерских изделий»):</h3>
+            <ul class="competence-list">
+                <li><strong>Биотехнология закваски:</strong> Подбор питательной среды и температурного режима для активации молочнокислых бактерий и диких дрожжей.</li>
+                <li><strong>Химия муки и теста:</strong> Балансировка зернового купажа и гидратации для формирования прочного глютенового каркаса.</li>
+                <li><strong>Биохимия и время ферментации:</strong> Управление созреванием теста для развития аромата, усвояемости и ячеистости мякиша.</li>
+                <li><strong>Технология выпечки:</strong> Формирование надреза («гребешка») и пароувлажнение в подовой печи для тонкой хрустящей корки.</li>
+            </ul>
+            <!-- Подсказка-инструкция для поворота телефона перед Шагом 3 -->
+            <p style="color: var(--mint); font-size: 0.85rem; margin-top: 8px; margin-bottom: 4px; text-align: center;">
+                📱 Поверните телефон вертикально для комфортного просмотра Шага 3
+            </p>
+            <a href="https://nvhol.github.io/Pro-BGUT/testdrive.html" class="btn" style="width: 100%; margin-top: 6px;">ПЕРЕЙТИ НА ШАГ 3</a>
+        </div>
+
+        <!-- Диалоговое окно -->
+        <div class="dialogue-box" id="dialogue-box" onclick="handleDialogueClick()" style="display:none;">
+            <div class="dialogue-tag" id="dialogue-tag">Лаборатория закваски</div>
+            <div class="dialogue-text" id="dialogue-text"></div>
+            <button type="button" class="btn" id="next-btn" onclick="event.stopPropagation(); nextStage();" style="display:none;">ПРОДОЛЖИТЬ</button>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('game-container');
+        const dialogueBox = document.getElementById('dialogue-box');
+        const dialogueText = document.getElementById('dialogue-text');
+        const nextBtn = document.getElementById('next-btn');
+        const errorOverlay = document.getElementById('error-overlay');
+        const errorText = document.getElementById('error-text');
+
+        let currentStage = 0;
+        let stageTimeout = null;
+        let typingInterval = null;
+        let isTyping = false;
+        let fullText = '';
+
+        function checkOrientation() {
+            const warning = document.getElementById('orientation-warning');
+            warning.style.display = (window.innerWidth < 900 && window.innerHeight > window.innerWidth) ? 'flex' : 'none';
+        }
+        window.addEventListener('resize', checkOrientation);
+        window.addEventListener('DOMContentLoaded', () => {
+            checkOrientation();
+            showIntroAfterDelay();
+        });
+
+        function updateProgress(completedStages) {
+            document.getElementById('progress-text').textContent = `Этап ${completedStages} из 4`;
+            for (let i = 1; i <= 4; i++) {
+                const pill = document.getElementById(`pill-${i}`);
+                pill.classList.remove('done', 'active');
+                if (i <= completedStages) pill.classList.add('done');
+                else if (i === completedStages + 1) pill.classList.add('active');
+            }
+        }
+
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorOverlay.style.display = 'flex';
+            setTimeout(() => { errorOverlay.style.display = 'none'; }, 1350);
+        }
+
+        function typeWriter(text) {
+            fullText = text;
+            dialogueText.textContent = '';
+            nextBtn.style.display = 'none';
+            isTyping = true;
+            let i = 0;
+            if (typingInterval) clearInterval(typingInterval);
+            typingInterval = setInterval(() => {
+                if (i < text.length) {
+                    dialogueText.textContent += text.charAt(i++);
+                } else {
+                    clearInterval(typingInterval);
+                    isTyping = false;
+                    nextBtn.style.display = 'inline-block';
+                }
+            }, 22);
+        }
+
+        function handleDialogueClick() {
+            if (isTyping) {
+                clearInterval(typingInterval);
+                dialogueText.textContent = fullText;
+                isTyping = false;
+                nextBtn.style.display = 'inline-block';
+            }
+        }
+
+        function hideAllPanels() {
+            ['start-panel', 'stage1-panel', 'stage2-panel', 'stage3-panel', 'stage4-panel', 'victory-panel']
+                .forEach(id => document.getElementById(id).style.display = 'none');
+        }
+
+        function showIntroAfterDelay() {
+            if (stageTimeout) clearTimeout(stageTimeout);
+            hideAllPanels();
+            dialogueBox.style.display = 'none';
+            container.style.backgroundImage = "url('fon0_start.jpg')";
+
+            stageTimeout = setTimeout(() => {
+                document.getElementById('start-panel').style.display = 'block';
+            }, 1000);
+        }
+
+        function startShift() {
+            document.getElementById('start-panel').style.display = 'none';
+            document.getElementById('top-hud').style.display = 'flex';
+            currentStage = 1;
+            updateStage();
+        }
+
+        const stages = {
+            1: {
+                bg: 'fon1_micr.jpg',
+                progress: 0,
+                dialogue: 'Ночной сбой усыпил столетнюю закваску. Подключим лабораторию биотехнологии и разбудим микрофлору.',
+                tag: 'Лаборатория • Реанимация микрофлоры',
+                nextStage: 11
+            },
+            11: {
+                bg: 'fon1_micr.jpg',
+                skipBgDelay: true,
+                progress: 0,
+                panel: 'stage1-panel'
+            },
+            2: {
+                bg: 'fon1_win.jpg',
+                progress: 1,
+                dialogue: 'Закваска активно пузырится, график кислотности вышел в зелёную зону (pH 4.2). Теперь собираем купаж муки и воды для кружевного мякиша.',
+                tag: 'Успех • Микрофлора пробуждена',
+                nextStage: 3
+            },
+            3: {
+                bg: 'fon2_mix.jpg',
+                progress: 1,
+                panel: 'stage2-panel'
+            },
+            4: {
+                bg: 'fon3_ferment.jpg',
+                progress: 2,
+                panel: 'stage3-panel'
+            },
+            5: {
+                bg: 'fon4_oven.jpg',
+                progress: 3,
+                panel: 'stage4-panel',
+                onOpen: initScoreCanvas
+            },
+            6: {
+                bg: 'fon5_victory.jpg',
+                progress: 4,
+                panel: 'victory-panel'
+            }
+        };
+
+        function updateStage() {
+            if (stageTimeout) clearTimeout(stageTimeout);
+            hideAllPanels();
+            dialogueBox.style.display = 'none';
+
+            const st = stages[currentStage];
+            if (!st) return;
+
+            container.style.backgroundImage = `url('${st.bg}')`;
+            updateProgress(st.progress);
+
+            const reveal = () => {
+                if (st.dialogue) {
+                    document.getElementById('dialogue-tag').textContent = st.tag || 'Лаборатория';
+                    dialogueBox.style.display = 'block';
+                    typeWriter(st.dialogue);
+                } else if (st.panel) {
+                    document.getElementById(st.panel).style.display = 'block';
+                    if (st.onOpen) st.onOpen();
+                }
+            };
+
+            if (st.skipBgDelay) {
+                reveal();
+            } else {
+                stageTimeout = setTimeout(reveal, 1000);
+            }
+        }
+
+        function nextStage() {
+            const st = stages[currentStage];
+            if (st && st.nextStage) {
+                currentStage = st.nextStage;
+                updateStage();
+            }
+        }
+
+        /* Этап 1 */
+        let selectedFlour = null;
+        let selectedTemp = null;
+
+        function toggleStage1Hint() {
+            document.getElementById('ai-hint-popup').classList.toggle('open');
+        }
+
+        function selectFlour(val) {
+            selectedFlour = val;
+            document.querySelectorAll('#flour-choices .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === val));
+        }
+
+        function selectTemp(val) {
+            selectedTemp = val;
+            document.querySelectorAll('#temp-choices .choice-card').forEach(c => c.classList.toggle('selected', Number(c.dataset.val) === val));
+        }
+
+        function checkStage1() {
+            const popup = document.getElementById('ai-hint-popup');
+            if (!selectedFlour || selectedTemp === null) {
+                showError('Выберите и муку, и температуру воды.');
+                return;
+            }
+            if (selectedTemp === 85) {
+                popup.textContent = 'Ой! Ты сварил нашу закваску. Откатываем время, попробуй бережнее.';
+                popup.classList.add('open');
+                showError('Ой! Ты сварил нашу закваску. Попробуй бережнее.');
+                return;
+            }
+            if (selectedFlour === 'rye' && selectedTemp === 30) {
+                document.getElementById('ph-readout').innerHTML = '<span class="ph-good">pH 4.2 — АКТИВНА</span>';
+                setTimeout(() => { currentStage = 2; updateStage(); }, 650);
+            } else {
+                popup.textContent = 'Среда слабовата для быстрого старта. Попробуй другой состав и температуру.';
+                popup.classList.add('open');
+                showError('Комбинация не разбудила закваску вовремя.');
+            }
+        }
+
+        /* Этап 2 */
+        const selectedBlend = new Set();
+
+        function toggleStage2Hint() {
+            document.getElementById('ai-hint-popup-2').classList.toggle('open');
+        }
+
+        function toggleBlend(key) {
+            if (selectedBlend.has(key)) selectedBlend.delete(key);
+            else if (selectedBlend.size < 2) selectedBlend.add(key);
+            else {
+                selectedBlend.clear();
+                selectedBlend.add(key);
+            }
+            ['oat', 'spelt', 'strong'].forEach(k => {
+                document.getElementById(`blend-${k}`).classList.toggle('selected', selectedBlend.has(k));
+            });
+        }
+
+        function updateHydration(val) {
+            const num = Number(val);
+            document.getElementById('hydration-value').textContent = `${num}%`;
+            const box = document.getElementById('hydration-box');
+            box.classList.toggle('in-target', num >= 75 && num <= 82);
+        }
+
+        function checkStage2() {
+            const h = Number(document.getElementById('hydration-slider').value);
+            const validBlend = selectedBlend.has('strong') && selectedBlend.has('spelt') && selectedBlend.size === 2;
+            const validHydration = h >= 75 && h <= 82;
+
+            if (validBlend && validHydration) {
+                document.getElementById('gluten-anim').style.display = 'block';
+                setTimeout(() => { currentStage = 4; updateStage(); }, 1300);
+            } else if (selectedBlend.has('oat')) {
+                showError('Овсяная мука без клейковины — тесто не удержит газ.');
+            } else {
+                showError('Нужны Сильная пшеничная + Спельта и подходящая гидратация.');
+            }
+        }
+
+        /* Этап 3: Рентген-окно с картинками */
+        let selectedStage3Mode = null;
+        const stage3Images = {
+            'A': '2xjpgx807669.jpg',
+            'B': 'KOIkOniQ8auS2tXC.jpg',
+            'C': 'qwm9_y4zAE.jpg'
+        };
+
+        function toggleStage3Hint() {
+            document.getElementById('ai-hint-popup-3').classList.toggle('open');
+        }
+
+        function selectStage3Mode(mode) {
+            selectedStage3Mode = mode;
+            document.querySelectorAll('#stage3-modes .choice-card').forEach(c => {
+                c.classList.toggle('selected', c.id === `mode-${mode}`);
+            });
+            const screen = document.getElementById('xray-screen');
+            screen.style.backgroundImage = `url('${stage3Images[mode]}')`;
+            document.getElementById('stage3-submit-btn').disabled = false;
+        }
+
+        function confirmStage3Mode() {
+            if (!selectedStage3Mode) return;
+
+            if (selectedStage3Mode === 'A') {
+                showError('Режим А: хлеб поднялся быстро, но плотный, без развития пор и аромата!');
+            } else if (selectedStage3Mode === 'C') {
+                showError('Режим В: глубокая заморозка полностью остановила брожение.');
+            } else if (selectedStage3Mode === 'B') {
+                setTimeout(() => { currentStage = 5; updateStage(); }, 500);
+            }
+        }
+
+        /* Этап 4 */
+        let scoreCanvas, scoreCtx, isDrawing = false, hitCells = new Set(), strokeTrail = [], lastHitCell = -1;
+        const totalArcCells = 24;
+
+        function toggleStage4Hint() {
+            document.getElementById('ai-hint-popup-4').classList.toggle('open');
+        }
+
+        function initScoreCanvas() {
+            scoreCanvas = document.getElementById('score-canvas');
+            scoreCtx = scoreCanvas.getContext('2d');
+            resetScoreCanvas();
+
+            const getPos = (e) => {
+                const rect = scoreCanvas.getBoundingClientRect();
+                const pt = e.touches ? e.touches[0] : e;
+                return {
+                    x: ((pt.clientX - rect.left) / rect.width) * scoreCanvas.width,
+                    y: ((pt.clientY - rect.top) / rect.height) * scoreCanvas.height
+                };
+            };
+
+            scoreCanvas.onpointerdown = (e) => {
+                isDrawing = true;
+                const pos = getPos(e);
+                strokeTrail = [pos];
+                handleScoreMove(pos);
+            };
+            scoreCanvas.onpointermove = (e) => {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                strokeTrail.push(pos);
+                handleScoreMove(pos);
+            };
+            window.addEventListener('pointerup', () => { isDrawing = false; });
+        }
+
+        function arcPoint(t) {
+            const x = 70 + t * 280;
+            const y = 115 - Math.sin(t * Math.PI) * 58;
+            return { x, y };
+        }
+
+        function nearestArcDistance(pos) {
+            let minDist = Infinity;
+            for (let i = 0; i <= 48; i++) {
+                const p = arcPoint(i / 48);
+                const d = Math.hypot(pos.x - p.x, pos.y - p.y);
+                if (d < minDist) minDist = d;
+            }
+            return minDist;
+        }
+
+        function resetScoreCanvas() {
+            if (!scoreCtx) return;
+            hitCells.clear();
+            strokeTrail = [];
+            lastHitCell = -1;
+            document.getElementById('bake-btn').disabled = true;
+            document.getElementById('score-status').textContent = 'Надрез: 0% (проведите по дуге, цель 80%)';
+            redrawScoreCanvas();
+        }
+
+        function redrawScoreCanvas() {
+            scoreCtx.clearRect(0, 0, scoreCanvas.width, scoreCanvas.height);
+            scoreCtx.save();
+            scoreCtx.setLineDash([8, 8]);
+            scoreCtx.strokeStyle = '#ffd57e';
+            scoreCtx.lineWidth = 3.5;
+            scoreCtx.beginPath();
+            for (let i = 0; i <= 36; i++) {
+                const p = arcPoint(i / 36);
+                if (i === 0) scoreCtx.moveTo(p.x, p.y);
+                else scoreCtx.lineTo(p.x, p.y);
+            }
+            scoreCtx.stroke();
+            scoreCtx.restore();
+
+            if (strokeTrail.length > 1) {
+                scoreCtx.save();
+                scoreCtx.strokeStyle = 'rgba(78, 227, 184, 0.8)';
+                scoreCtx.lineWidth = 3.8;
+                scoreCtx.lineCap = 'round';
+                scoreCtx.lineJoin = 'round';
+                scoreCtx.beginPath();
+                scoreCtx.moveTo(strokeTrail[0].x, strokeTrail[0].y);
+                for (let i = 1; i < strokeTrail.length; i++) {
+                    scoreCtx.lineTo(strokeTrail[i].x, strokeTrail[i].y);
+                }
+                scoreCtx.stroke();
+                scoreCtx.restore();
+            }
+        }
+
+        function handleScoreMove(pos) {
+            const jitterX = (Math.random() - 0.5) * 3.2;
+            const jitterY = (Math.random() - 0.5) * 3.2;
+            const probe = { x: pos.x + jitterX, y: pos.y + jitterY };
+
+            const distToArc = nearestArcDistance(probe);
+            if (distToArc > 26 && hitCells.size > 0) {
+                const cellsArr = Array.from(hitCells);
+                hitCells.delete(cellsArr.pop());
+                lastHitCell = cellsArr.length > 0 ? cellsArr[cellsArr.length - 1] : -1;
+            }
+
+            let matchedAny = false;
+            for (let i = 0; i < totalArcCells; i++) {
+                const p = arcPoint(i / (totalArcCells - 1));
+                if (Math.hypot(probe.x - p.x, probe.y - p.y) < 9) {
+                    if (lastHitCell === -1 || Math.abs(i - lastHitCell) <= 2) {
+                        hitCells.add(i);
+                        lastHitCell = i;
+                        matchedAny = true;
+                    }
+                }
+            }
+
+            redrawScoreCanvas();
+            const pct = Math.min(100, Math.round((hitCells.size / totalArcCells) * 100));
+            if (!matchedAny && distToArc > 15) {
+                document.getElementById('score-status').textContent = `Надрез: ${pct}% — держитесь ближе к пунктиру`;
+            } else {
+                document.getElementById('score-status').textContent = `Надрез: ${pct}%`;
+            }
+
+            if (pct >= 80) {
+                document.getElementById('bake-btn').disabled = false;
+            }
+        }
+
+        function submitStage4() {
+            currentStage = 6;
+            updateStage();
+        }
+    </script>
+</body>
+</html>
