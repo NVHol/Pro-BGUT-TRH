@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pro-БГУТ: Живая закваска — Технология хлебобулочных и кондитерских изделий</title>
+    <title>Pro-БГУТ: Студент на час - ТРХ</title>
 
     <!-- Предзагрузка всех фонов, аватара и рентген-снимков -->
     <link rel="preload" href="fon0_start.jpg" as="image">
@@ -444,13 +444,13 @@
             width: 100%;
             background: rgba(18, 30, 26, 0.95);
             border: 1.5px solid var(--mint);
-            border-radius: 12px;
-            padding: 11px 16px;
-            font-size: 0.9rem;
-            line-height: 1.48;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.45rem;
+            line-height: 1.35;
             color: var(--cream);
             text-align: center;
-            margin-top: 8px;
+            margin-top: 6px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
@@ -670,6 +670,11 @@
                 font-size: 10.5px;
                 line-height: 1.2;
             }
+            .ai-hint-popup {
+                font-size: 6px;
+                padding: 4px 8px;
+                margin-top: 3px;
+            }
             .ai-pulse-btn {
                 padding: 2px 8px 2px 2px;
                 font-size: 10.5px;
@@ -802,6 +807,9 @@
                     </button>
                 </div>
                 <p>Выберите муку для подкормки и температуру воды, чтобы вывести закваску на pH 4.2.</p>
+                <div class="ai-hint-popup" id="ai-hint-popup">
+                    Бактерии в спячке! Им нужна питательная среда с максимумом минералов и комфортная температура для пробуждения.
+                </div>
             </div>
             <div class="choice-grid" id="flour-choices">
                 <button type="button" class="choice-card" data-val="white" onclick="selectFlour('white')">
@@ -834,9 +842,6 @@
             <div class="status-strip">
                 <span>Датчик кислотности: <strong id="ph-readout">pH 5.8 (спячка)</strong></span>
                 <button type="button" class="btn" onclick="checkStage1()">ПОДКОРМИТЬ ЗАКВАСКУ</button>
-            </div>
-            <div class="ai-hint-popup" id="ai-hint-popup">
-                Бактерии в спячке! Им нужна питательная среда с максимумом минералов и комфортная температура для пробуждения.
             </div>
         </div>
 
@@ -1404,3 +1409,4 @@
     </script>
 </body>
 </html>
+
