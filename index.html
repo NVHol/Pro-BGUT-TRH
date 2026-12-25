@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pro-БГУТ: Студент на час - ТРХ</title>
+    <title>Pro-БГУТ: Живая закваска — Технология хлебобулочных и кондитерских изделий</title>
 
     <!-- Предзагрузка всех фонов, аватара и рентген-снимков -->
     <link rel="preload" href="fon0_start.jpg" as="image">
@@ -609,13 +609,16 @@
         /* Адаптация ТОЛЬКО для телефонов в горизонтальном режиме */
         @media (max-height: 520px) and (max-width: 960px) {
             html, body {
-                overflow: hidden;
-                height: 100svh;
-                overscroll-behavior: none;
+                overflow-y: auto;
+                overflow-x: hidden;
+                height: auto;
+                min-height: 100svh;
+                overscroll-behavior-y: contain;
+                -webkit-overflow-scrolling: touch;
             }
             #game-container {
-                height: 100svh;
-                min-height: 300px;
+                height: auto;
+                min-height: 100svh;
                 padding: 4px 8px;
             }
             #top-hud {
@@ -658,7 +661,9 @@
             .game-panel {
                 padding: 7px 10px;
                 width: 96vw;
-                max-height: 84svh;
+                max-height: 86svh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
                 border-radius: 12px;
             }
             .panel-header {
@@ -745,6 +750,8 @@
                 padding: 8px 12px;
                 width: 96vw;
                 max-height: 86svh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
             #victory-panel h2 {
                 font-size: 14px;
