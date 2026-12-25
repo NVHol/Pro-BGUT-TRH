@@ -602,111 +602,115 @@
         }
 
         /* Адаптация ТОЛЬКО для телефонов в горизонтальном режиме */
-        @media (max-height: 500px) and (max-width: 960px) {
+        @media (max-height: 520px) and (max-width: 960px) {
             body {
                 overflow-y: auto;
                 height: auto;
                 min-height: 100vh;
-                font-size: 18px;
             }
             #game-container {
                 height: 100dvh;
-                min-height: 340px;
-                padding: 8px 12px;
+                min-height: 320px;
+                padding: 6px 10px;
             }
             #top-hud {
-                padding: 6px 12px;
+                padding: 4px 10px;
             }
             .progress-label {
-                font-size: 0.92rem;
+                font-size: 11px;
             }
             #start-panel {
-                padding: 18px 20px;
-                max-width: 94vw;
+                padding: 14px 18px;
+                max-width: 92vw;
+            }
+            .kicker {
+                font-size: 10px;
+                padding: 3px 8px;
+                margin-bottom: 6px;
             }
             #start-panel h1 {
-                font-size: 1.85rem;
-                margin-bottom: 8px;
+                font-size: 20px;
+                margin-bottom: 6px;
             }
             #start-panel p {
-                font-size: 1.08rem;
-                line-height: 1.4;
-                margin-bottom: 14px;
+                font-size: 13px;
+                line-height: 1.38;
+                margin-bottom: 12px;
             }
             .dialogue-box {
-                padding: 10px 16px;
+                padding: 8px 14px;
             }
             .dialogue-text {
-                font-size: 1.08rem;
-                min-height: 36px;
-                margin-bottom: 8px;
+                font-size: 13px;
+                min-height: 32px;
+                margin-bottom: 6px;
             }
             .game-panel {
-                padding: 12px 14px;
-                width: 96vw;
+                padding: 10px 14px;
+                width: 95vw;
                 max-height: 86dvh;
             }
             .panel-header {
-                margin-bottom: 8px;
+                margin-bottom: 6px;
             }
             .panel-header h3 {
-                font-size: 1.32rem;
+                font-size: 15px;
             }
             .panel-header p {
-                font-size: 1.02rem;
-                line-height: 1.3;
+                font-size: 12px;
+                line-height: 1.25;
             }
             .ai-pulse-btn {
-                padding: 4px 12px 4px 4px;
-                font-size: 0.98rem;
+                padding: 3px 10px 3px 3px;
+                font-size: 12px;
             }
             .ai-pulse-btn img {
-                width: 30px;
-                height: 30px;
+                width: 24px;
+                height: 24px;
             }
             .choice-grid {
-                gap: 8px;
-                margin-bottom: 8px;
+                gap: 6px;
+                margin-bottom: 6px;
             }
             .choice-card {
-                padding: 8px 10px;
+                padding: 6px 8px;
             }
             .choice-card strong {
-                font-size: 1.02rem;
+                font-size: 12px;
                 margin-bottom: 2px;
             }
             .choice-card span {
-                font-size: 0.88rem;
-                line-height: 1.2;
+                font-size: 10.5px;
+                line-height: 1.15;
             }
             .status-strip {
-                padding: 7px 12px;
-                margin: 8px 0 6px;
-                font-size: 1rem;
+                padding: 6px 10px;
+                margin: 6px 0 4px;
+                font-size: 12px;
             }
             .btn {
-                padding: 9px 18px;
-                font-size: 1rem;
+                padding: 7px 14px;
+                font-size: 12px;
             }
             .score-stage {
-                height: 145px;
+                height: 135px;
             }
             .xray-display-box {
-                height: 125px;
+                height: 115px;
             }
             #victory-panel {
-                padding: 12px 15px;
+                padding: 10px 14px;
                 width: 95vw;
                 max-height: 88dvh;
             }
             #victory-panel h2 {
-                font-size: 1.25rem;
-                margin-bottom: 6px;
+                font-size: 16px;
+                margin-bottom: 4px;
             }
             .competence-list li {
-                padding: 6px 10px;
-                font-size: 0.88rem;
-                line-height: 1.3;
+                padding: 5px 8px;
+                font-size: 11px;
+                line-height: 1.25;
             }
         }
     </style>
