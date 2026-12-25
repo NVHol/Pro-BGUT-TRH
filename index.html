@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro-БГУТ: Студент на час — ТРХ</title>
+    <title>Pro-БГУТ: Живая закваска — Технология хлебобулочных и кондитерских изделий</title>
 
     <!-- Предзагрузка всех фонов, аватара и рентген-снимков -->
     <link rel="preload" href="fon0_start.jpg" as="image">
@@ -602,54 +602,110 @@
         }
 
         /* Адаптация ТОЛЬКО для телефонов в горизонтальном режиме */
-        @media (max-height: 500px) {
+        @media (max-height: 500px) and (max-width: 960px) {
             body {
                 overflow-y: auto;
                 height: auto;
                 min-height: 100vh;
+                font-size: 18px;
             }
             #game-container {
-                height: 86vh;
-                min-height: 410px;
-                padding: 6px 12px;
+                height: 100dvh;
+                min-height: 340px;
+                padding: 8px 12px;
             }
             #top-hud {
-                padding: 5px 10px;
-                font-size: 0.72rem;
+                padding: 6px 12px;
+            }
+            .progress-label {
+                font-size: 0.92rem;
+            }
+            #start-panel {
+                padding: 18px 20px;
+                max-width: 94vw;
+            }
+            #start-panel h1 {
+                font-size: 1.85rem;
+                margin-bottom: 8px;
+            }
+            #start-panel p {
+                font-size: 1.08rem;
+                line-height: 1.4;
+                margin-bottom: 14px;
             }
             .dialogue-box {
-                padding: 8px 14px;
+                padding: 10px 16px;
             }
             .dialogue-text {
-                font-size: 0.82rem;
-                min-height: 30px;
-                margin-bottom: 6px;
+                font-size: 1.08rem;
+                min-height: 36px;
+                margin-bottom: 8px;
             }
             .game-panel {
-                padding: 12px 16px;
-                max-height: 82vh;
+                padding: 12px 14px;
+                width: 96vw;
+                max-height: 86dvh;
+            }
+            .panel-header {
+                margin-bottom: 8px;
+            }
+            .panel-header h3 {
+                font-size: 1.32rem;
+            }
+            .panel-header p {
+                font-size: 1.02rem;
+                line-height: 1.3;
+            }
+            .ai-pulse-btn {
+                padding: 4px 12px 4px 4px;
+                font-size: 0.98rem;
+            }
+            .ai-pulse-btn img {
+                width: 30px;
+                height: 30px;
+            }
+            .choice-grid {
+                gap: 8px;
+                margin-bottom: 8px;
             }
             .choice-card {
                 padding: 8px 10px;
+            }
+            .choice-card strong {
+                font-size: 1.02rem;
+                margin-bottom: 2px;
+            }
+            .choice-card span {
+                font-size: 0.88rem;
+                line-height: 1.2;
+            }
+            .status-strip {
+                padding: 7px 12px;
+                margin: 8px 0 6px;
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 9px 18px;
+                font-size: 1rem;
             }
             .score-stage {
                 height: 145px;
             }
             .xray-display-box {
-                height: 140px;
+                height: 125px;
             }
             #victory-panel {
                 padding: 12px 15px;
-                width: 94vw;
-                max-height: 85vh;
+                width: 95vw;
+                max-height: 88dvh;
             }
             #victory-panel h2 {
-                font-size: 1rem;
+                font-size: 1.25rem;
                 margin-bottom: 6px;
             }
             .competence-list li {
                 padding: 6px 10px;
-                font-size: 0.72rem;
+                font-size: 0.88rem;
                 line-height: 1.3;
             }
         }
@@ -686,7 +742,7 @@
             </div>
         </div>
 
-        <!-- Экран 0: Предисловие (появляется после задержки 1 сек на первом фоне) -->
+        <!-- Экран 0: Предисловие -->
         <div id="start-panel">
             <div class="kicker">БГУТ • Технология хлебобулочных и кондитерских изделий</div>
             <h1>ЖИВАЯ ЗАКВАСКА</h1>
@@ -698,13 +754,13 @@
             </div>
         </div>
 
-        <!-- Мини-игра 1: Реанимация микрофлоры (на том же фоне fon1_micr.jpg) -->
+        <!-- Мини-игра 1: Реанимация микрофлоры -->
         <div id="stage1-panel" class="game-panel">
             <div class="panel-header">
                 <div class="panel-header-row">
                     <h3>Реанимация микрофлоры</h3>
                     <button type="button" class="ai-pulse-btn" onclick="toggleStage1Hint()">
-                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI" onerror="handleAiImgError(this)">
                         <span>Закваска-AI</span>
                     </button>
                 </div>
@@ -753,7 +809,7 @@
                 <div class="panel-header-row">
                     <h3>Зерновой купаж и гидратация</h3>
                     <button type="button" class="ai-pulse-btn" onclick="toggleStage2Hint()">
-                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI" onerror="handleAiImgError(this)">
                         <span>Закваска-AI</span>
                     </button>
                 </div>
@@ -799,7 +855,7 @@
                 <div class="panel-header-row">
                     <h3>Секрет пышного мякиша</h3>
                     <button type="button" class="ai-pulse-btn" onclick="toggleStage3Hint()">
-                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI" onerror="handleAiImgError(this)">
                         <span>Закваска-AI</span>
                     </button>
                 </div>
@@ -834,7 +890,7 @@
                 <div class="panel-header-row">
                     <h3>Надрез и пароувлажнение</h3>
                     <button type="button" class="ai-pulse-btn" onclick="toggleStage4Hint()">
-                        <img src="zakvaska_ai.png" alt="Закваска-AI">
+                        <img src="zakvaska_ai.png" alt="Закваска-AI" onerror="handleAiImgError(this)">
                         <span>Закваска-AI</span>
                     </button>
                 </div>
@@ -853,7 +909,7 @@
             </div>
         </div>
 
-        <!-- Финал: связь игры со специальностью -->
+        <!-- Финал -->
         <div id="victory-panel" class="game-panel">
             <div class="victory-status">Партия спасена</div>
             <h2>Ремесленный тартин готов</h2>
@@ -864,7 +920,6 @@
                 <li><strong>Биохимия и время ферментации:</strong> Управление созреванием теста для развития аромата, усвояемости и ячеистости мякиша.</li>
                 <li><strong>Технология выпечки:</strong> Формирование надреза («гребешка») и пароувлажнение в подовой печи для тонкой хрустящей корки.</li>
             </ul>
-            <!-- Подсказка-инструкция для поворота телефона перед Шагом 3 -->
             <p style="color: var(--mint); font-size: 0.85rem; margin-top: 8px; margin-bottom: 4px; text-align: center;">
                 📱 Поверните телефон вертикально для комфортного просмотра Шага 3
             </p>
@@ -880,6 +935,15 @@
     </div>
 
     <script>
+        function handleAiImgError(img) {
+            if (img.dataset.fallbackTried) {
+                img.style.display = 'none';
+                return;
+            }
+            img.dataset.fallbackTried = '1';
+            img.src = 'Zakvaska_AI.png';
+        }
+
         const container = document.getElementById('game-container');
         const dialogueBox = document.getElementById('dialogue-box');
         const dialogueText = document.getElementById('dialogue-text');
@@ -1131,7 +1195,7 @@
             }
         }
 
-        /* Этап 3: Рентген-окно с картинками */
+        /* Этап 3 */
         let selectedStage3Mode = null;
         const stage3Images = {
             'A': '2xjpgx807669.jpg',
